@@ -24,19 +24,13 @@
     <p>Shop a product and try a connected product-support experience.</p>
     <button class="yellow" onclick="showPage('product')">Explore featured product</button></div>
   </section>
-  <section class="cards">
-    <article class="category"><h2>Recommended for you</h2><img class="home-product" src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=900&q=85"/><h3>IFB 8 kg 5 Star Front Load Washing Machine</h3><div class="price">₹28,990</div><button class="yellow" onclick="showPage('product')">View product</button></article>
-    <article class="category promo"><h2>Support that stays with your product</h2><div class="feature-icon">⚙️</div><p>Assembly guidance, troubleshooting and proactive service reminders.</p><small>Hackathon prototype</small></article>
-    <article class="category promo"><h2>Product documents, connected</h2><div class="feature-icon">📄</div><p>Manuals, warranty information and installation SOPs associated with your purchase.</p><small>Demo data only</small></article>
-  </section>
+  <h2 class="section-title">Smart devices that connect to Alexa</h2>
+  <section class="cards" id="device-grid"></section>
 </main>
 
 <main id="product" class="page product-layout hidden">
-  <div class="product-image"><img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=900&q=85"/></div>
-  <section class="product-info"><small class="muted">Visit the IFB Store</small><h1>IFB 8 kg 5 Star Front Load Washing Machine</h1><div class="rating">★ 4.3 <span>(2,481 ratings)</span></div><hr/><span class="deal">Limited time deal</span><div class="price large">₹28,990 <del>₹35,990</del></div><small class="muted">Inclusive of all taxes</small>
-  <ul><li>8 kg capacity – suitable for families</li><li>5 Star energy rating</li><li>In-built heater and 15 wash programs</li><li>2 year product warranty (demo data)</li></ul>
-  <p>Front load washing machine with multiple wash programs, in-built heater and child lock.</p><p class="delivery">FREE delivery <b>Wednesday</b> · In stock</p>
-  <button class="yellow wide" onclick="showPage('checkout')">Buy Now</button><p class="tiny muted">Demo storefront – no real purchase or payment will occur.</p></section>
+  <div class="product-image" id="p-image"></div>
+  <section class="product-info" id="p-info"></section>
 </main>
 
 <main id="checkout" class="page checkout hidden">
@@ -47,30 +41,31 @@
       <label class="payment-option"><input type="radio" name="payment"/><span><b>Pay on delivery (Demo)</b><br/><small>No actual payment will be processed.</small></span></label>
       <div class="notice">This is a simulated checkout. Do not enter real payment details.</div>
     </section>
-    <aside class="panel summary"><h2>Order summary</h2><div class="summary-row"><span>Items:</span><b>₹28,990</b></div><div class="summary-row"><span>Delivery:</span><b class="green">FREE</b></div><hr/><div class="summary-row total"><span>Order total:</span><b>₹28,990</b></div><button class="yellow wide" onclick="placeOrder()">Use this payment method</button><p class="tiny muted">Simulated demo order only.</p></aside>
+    <aside class="panel summary"><h2>Order summary</h2><div class="summary-row"><span>Items:</span><b class="d-price"></b></div><div class="summary-row"><span>Delivery:</span><b class="green">FREE</b></div><hr/><div class="summary-row total"><span>Order total:</span><b class="d-price"></b></div><button class="yellow wide" onclick="placeOrder()">Use this payment method</button><p class="tiny muted">Simulated demo order only.</p></aside>
   </div>
 </main>
 
 <main id="confirmation" class="page confirmation hidden">
   <section class="success"><span>✓</span><div><h1>Order placed, thank you!</h1><p>Confirmation email simulated. Your order is being prepared.</p></div></section>
   <section class="orderbox"><b>Order # <span id="order-id"></span></b><p class="muted">Order date: Today · Payment: Amazon Pay Wallet (Demo)</p>
-    <div class="product-line"><img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=300&q=80"/><div><b>IFB 8 kg 5 Star Front Load Washing Machine</b><p>Qty: 1 · ₹28,990</p><p class="green">Arriving in 2–4 days (simulated)</p></div></div>
+    <div class="product-line" id="c-line"></div>
   </section>
   <section class="cam-panel">
-    <div class="cam-heading"><div><div class="eyebrow">CAM PRODUCT INGESTION</div><h2>Connect product documents to Alexa</h2><p class="muted">Sample product files: manual, warranty and installation SOP.</p></div><span class="cam-logo">CAM</span></div>
-    <div class="doc-list">
-      <div class="doc"><span class="pdf">PDF</span><div><b>washing-machine-user-manual.pdf</b><small>User manual · Troubleshooting</small></div><span class="attached">Attached</span></div>
-      <div class="doc"><span class="pdf">PDF</span><div><b>washing-machine-warranty.pdf</b><small>Warranty certificate · 2 years (demo)</small></div><span class="attached">Attached</span></div>
-      <div class="doc"><span class="pdf">PDF</span><div><b>washing-machine-installation-sop.pdf</b><small>Installation instructions · 4 steps</small></div><span class="attached">Attached</span></div>
-    </div>
-    <button id="ingest-btn" class="yellow" onclick="sendDocuments()">Send product details & specs to CAM</button>
-    <div id="cam-results"></div>
+    <div class="cam-heading"><div><div class="eyebrow">PRODUCT DOCUMENTS</div><h2>Your product documents are ingested to Alexa</h2><p class="muted">Alexa can now answer questions from your manual, warranty, installation SOP and IoT spec sheet.</p></div><span class="cam-logo">alexa</span></div>
+    <div class="doc-list" id="doc-list"></div>
+    <button id="ingest-btn" class="yellow" onclick="sendDocuments()">Track product with Alexa</button>
+    <div id="track-results"></div>
+  </section>
+  <section class="cam-panel" id="alexa-connect">
+    <div class="cam-heading"><div><div class="eyebrow">ALEXA AUTO-CONNECT</div><h2>Setting up your device with Alexa</h2><p class="muted">Discovery uses the IoT specs below. No manual pairing needed.</p></div><span class="cam-logo">alexa</span></div>
+    <ol class="steps" id="connect-steps"></ol>
   </section>
   <button class="link-button" onclick="showPage('home')">Continue shopping</button>
 </main>
 
 <div id="toast" class="toast hidden"></div>
 <footer><span>Amazon-style demo storefront</span><span>Hackathon prototype · No real orders or payments</span></footer>
+<script src="/devices.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>
